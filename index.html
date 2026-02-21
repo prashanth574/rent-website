@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nearby Rental Houses</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f6f9;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        button {
+            background: #4e73df;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #2e59d9;
+            transform: scale(1.05);
+        }
+
+        #results {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .house {
+            background: white;
+            width: 280px;
+            margin: 15px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: 0.3s ease;
+        }
+
+        .house:hover {
+            transform: translateY(-5px);
+        }
+
+        .house h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .house p {
+            color: #666;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1cc88a;
+        }
+
+        form {
+            background: white;
+            width: 300px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        form input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        form button {
+            width: 95%;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🏠 Find Rental Houses Near You</h1>
+</header>
+
+<form id="houseForm">
+    <h2>Add Your House</h2>
+    <input type="text" id="name" placeholder="House Name" required><br>
+    <input type="text" id="price" placeholder="Price" required><br>
+    <input type="text" id="address" placeholder="Address" required><br>
+    <input type="text" id="contact" placeholder="Contact" required><br>
+    <button type="submit">Add House</button>
+</form>
+
+<div id="results"></div>
+
+<script>
+    // ✅ Initial hardcoded houses
+    const houses = [
+        {name: "Green Villa", price: "$500/month", address: "123 Main St, City", contact: "123-456-7890"},
+        {name: "Blue Apartment", price: "$750/month", address: "456 Park Ave, City", contact: "987-654-3210"},
+        {name: "Sunset House", price: "$600/month", address: "789 Sunset Blvd, City", contact: "555-555-5555"}
+    ];
+
+    // Function to display houses
+    function showHouses() {
+        const resultsDiv = document.getElementById("results");
+        resultsDiv.innerHTML = "";
+        houses.forEach(house => {
+            resultsDiv.innerHTML += `
+                <div class="house">
+                    <h3>${house.name}</h3>
+                    <p class="price">${house.price}</p>
+                    <p>Address: ${house.address}</p>
+                    <p>Contact: ${house.contact}</p>
+                    <button onclick="alert('Contact: ${house.contact}')">Contact Owner</button>
+                </div>
+            `;
+        });
+    }
+
+    // Display initial houses
+    showHouses();
+
+    // Form submission
+    const houseForm = document.getElementById('houseForm');
+    houseForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const price = document.getElementById('price').value;
+        const address = document.getElementById('address').value;
+        const contact = document.getElementById('contact').value;
+
+        const newHouse = {name, price, address, contact};
+        houses.push(newHouse);
+        showHouses();
+        houseForm.reset();
+    });
+</script>
+
+</body>
+</html>
